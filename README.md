@@ -17,14 +17,14 @@ The software version series is archived at
 [doi:10.5281/zenodo.22070763](https://doi.org/10.5281/zenodo.22070763).
 Archived releases: [v1.0.0](https://doi.org/10.5281/zenodo.22070764) (baseline
 and VW numerator modules), [v1.1.0](https://doi.org/10.5281/zenodo.22741194)
-(2026-09-14, adds the six `Cb*` maximality modules) and v1.2.0 (adds the Macaulay
+(2026-09-14, adds the six `Cb*` maximality modules) and [v1.2.0](https://doi.org/10.5281/zenodo.23374238) (2026-10-14, adds the Macaulay
 modules `MacaulayOps`, `PathCount`, `NestedChains`, `NestedChainsStrict`,
 `NestedChainsComplement`, `NestedChainsWords`, `LectureHallMacaulay`, `CbMacaulay`).
 Cite the concept DOI above, or the version DOI of the release you used.
 The memory and VW links above are concept DOIs for their version series;
 the inspected paper versions are respectively
 [22075228](https://doi.org/10.5281/zenodo.22075228) and
-[22074704](https://doi.org/10.5281/zenodo.22074704).
+[23374665](https://doi.org/10.5281/zenodo.23374665) (version 2, corrected).
 
 ## Contents
 
@@ -170,4 +170,4 @@ term at a time.
 `cb_maximality_macaulay` has the same statement as `cb_maximality`; its proof uses neither the
 effective width `kappa` nor the predicates `Wpred`/`Lam`/`Ppred`. All eight files build with zero
 `sorry`; `#print axioms` on the theorems above reports only `propext`, `Classical.choice`,
-`Quot.sound`. Paper numbers refer to the version of 2026-10-14 (18 pages).
+`Quot.sound`. Paper numbers refer to version 1.0 of 2026-10-14 ([doi:10.5281/zenodo.23373846](https://doi.org/10.5281/zenodo.23373846), 19 pages).

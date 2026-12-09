@@ -12,8 +12,9 @@ Companion to *A Macaulay-type lower bound for nested multichains and lecture hal
   `x = C(a_D, D) + C(a_{D-1}, D-1) + ⋯ + C(a_t, t)` with `a_D > ⋯ > a_t ≥ t ≥ 1`.
   We never build the list `(a_j)`: `top D x` is the greedy top coefficient `a_D`, and the
   operators are defined by peeling off the top term and recursing on `D - 1`.
-* `up D x = x^⟨D⟩` (Macaulay), `low D x = x_⟨D⟩` (Green's lower operator),
-  `S D x = x - x_⟨D⟩`, `kk D x = x^{(D)}` (Kruskal–Katona).  All four vanish at `x = 0`;
+* `up D x = x^⟨D⟩` (Macaulay), `low D x = x_⟨D⟩` (multiset lower shadow `∂^D`),
+  `S D x = x - x_⟨D⟩` (`S_D`, Green's hyperplane-restriction operator), and
+  `kk D x = x^{(D)}` (Kruskal–Katona).  All four vanish at `x = 0`;
   `up`, `low` and `kk` also vanish at `D = 0`, while `S 0 x = x` (the paper uses `D ≥ 1`).
 
 ## Correspondence with the paper (Lemma 2.1)
@@ -48,7 +49,8 @@ def up : ℕ → ℕ → ℕ
       else Nat.choose (top (D + 1) x + 1) (D + 2) +
         up D (x - Nat.choose (top (D + 1) x) (D + 1))
 
-/-- Green's lower operator `x_⟨D⟩ = ∑ C(a_j - 1, j - 1)`. -/
+/-- Multiset lower shadow `x_⟨D⟩ = ∂^D(x) = ∑ C(a_j - 1, j - 1)`
+(Green's hyperplane-restriction operator is `S_D(x) = S D x`). -/
 def low : ℕ → ℕ → ℕ
   | 0, _ => 0
   | D + 1, x =>
