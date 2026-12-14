@@ -11,7 +11,14 @@ Companion Lean 4 development for the CBS paper series:
 - *Coffee-Bean Maximality for Width-Normalized Label Systems* (preprint:
   [doi:10.5281/zenodo.22740806](https://doi.org/10.5281/zenodo.22740806))
 - *A Macaulay-Type Lower Bound for Nested Multichains and Lecture Hall Polytopes*
-  (preprint: [doi:10.5281/zenodo.23373846](https://doi.org/10.5281/zenodo.23373846))
+  (preprint: [doi:10.5281/zenodo.23373846](https://doi.org/10.5281/zenodo.23373846);
+  corrigendum: [doi:10.5281/zenodo.25046132](https://doi.org/10.5281/zenodo.25046132))
+- *Tail-Dominated Trees, Threshold Growth, and Extremal Shadow Bounds* (`CBS-4`, preprint:
+  [doi:10.5281/zenodo.25182279](https://doi.org/10.5281/zenodo.25182279))
+- *Artinian Hyperplane Restriction, Box Minimization, and Characteristic Thresholds* (`CBS-5`,
+  preprint: [doi:10.5281/zenodo.25182657](https://doi.org/10.5281/zenodo.25182657))
+
+**Author:** Won Chul Yang (`wcy0969@gmail.com`, ORCID: `0009-0004-6447-2688`)
 
 The software version series is archived at
 [doi:10.5281/zenodo.22070763](https://doi.org/10.5281/zenodo.22070763).
@@ -19,7 +26,7 @@ Archived releases: [v1.0.0](https://doi.org/10.5281/zenodo.22070764) (baseline
 and VW numerator modules), [v1.1.0](https://doi.org/10.5281/zenodo.22741194)
 (2026-09-14, adds the six `Cb*` maximality modules), [v1.2.0](https://doi.org/10.5281/zenodo.23374238) (2026-10-14, adds the Macaulay
 modules `MacaulayOps`, `PathCount`, `NestedChains`, `NestedChainsStrict`,
-`NestedChainsComplement`, `NestedChainsWords`, `LectureHallMacaulay`, `CbMacaulay`), and v1.3.0 (adds `MacaulayDeficits`, `TailDominatedTrees`, `VWCarryEulerian`).
+`NestedChainsComplement`, `NestedChainsWords`, `LectureHallMacaulay`, `CbMacaulay`), [v1.3.0](https://doi.org/10.5281/zenodo.25173822) (commit `ac84e5d`, adds `MacaulayDeficits`, `TailDominatedTrees`, `VWCarryEulerian`), and **v1.4.0** (`v1.4.0-openprob1`, extends `v1.3.0` with `OpenProb1`, `OpenProb1Bridge`, `OpenProb1Asymp`, `OpenProb1Sharp`, `OpenProb1BandConst`).
 Cite the concept DOI above, or the version DOI of the release you used.
 The memory and VW links above are concept DOIs for their version series;
 the inspected paper versions are respectively
@@ -49,20 +56,25 @@ the inspected paper versions are respectively
 | `CbsLean/CbMacaulay.lean` | **Corollary 7.2**: the room multisets are the rooms of half-open lecture hall points (`rooms_succ_eq_map`, `count_lastMS`), so `shell w l = h°_w(l + 1)` (`shell_eq_lhHalfOpen`) and `1 + cumShell w d = h_w(d)` (`one_add_cumShell`); reverse Macaulay growth of shells and cumulative counts (`shell_reverse_macaulay`, `cumulative_reverse_macaulay`), single crossing against maximal Macaulay growth (`single_crossing`), and a second proof of cb maximality, `cb_maximality_macaulay`, with the same statement as `cb_maximality` and no effective width |
 | `CbsLean/MacaulayDeficits.lean` | Arithmetic identities and box-minimization theory for `Macaulay.Phi` and `Macaulay.up` (`CbsLean.MacaulayDeficits`): superadditivity/subadditivity (`up_add`, `kk_superadd`, `low_subadd`, `S_superadd`, `up_antitone_deg`), Kruskal–Katona shadow `kappaSet` and Galois bridge (`le_S_iff_add_kappaSet`, `kappaSet_peel`), Lemma M (`lemmaM`), large-box monotonicity (`phi_le_largeBox`, `phi_le_largeBox_kk`), exact box-complement deficit duality (`deficit_duality`), box-minimization lower/exact bounds (`box_min_le`, `box_min_witness`), and the non-recursive peeling bound (`phi_peel_of_box`, `phi_subadditive_peel`) |
 | `CbsLean/TailDominatedTrees.lean` | Tail-dominated ordered trees `OrdTree` and hierarchy `TD_L ⊆ G_L ⊆ N_L` (`CbsLean.TailDom`, strict `TD_3 ⊊ G_3 ⊊ N_3` at `L = 3`): pruning closure `td_prune`/`leftSub_prune`, `(R_D)` room growth and `Macaulay.Phi`/`Macaulay.up` bounds (`growth_of_td_and_R`, `td_growth`), path-augmentation `augmentPlus_isTD` (`cumul_growth_of_td`, `cb_maximality_of_td`), `W_h` downset correspondence (`downsetOfTree_isWhDownset`, `treeOfDownset_isTD`), Clements–Lindström extremal minimum `td_min_eq_Phi`, threshold/width-threshold growth (`thresholdTree_isTD`, `threshold_growth`, `fw_growth`), and the `TD_L ⊆ G_L ⊆ N_L` hierarchy (strict at `L = 3`: `td_subset_classG`, `classG_subset_classN`, `reduction_F`, `mu_eq_Phi`, `classN_growth`, `strict_hierarchy_witnesses`) |
-| `CbsLean/VWCarryEulerian.lean` | Eulerian / carry bijection on mixed-radix VW digit boxes (`CbsLean.VWEulerian`): triangular negative-remainder bijection `negModMap`/`invNegModMap` (`negModEquiv`), Savage–Schuster ascent equality `closedExponent_eq_ascK`, carry-count separation `closedExponent_eq_carryCount_add_mod_ne_zero`, `h^*`-polynomial coefficient identity `hStarCoeff_eq_card_ascK`, and constant-width `k ≥ 2` cyclic-chain bijection (`cyclicDiff_cyclicChain`, `cyclicChain_cyclicDiff`, `constWidth_dec_eq_closedExponent`) |
+| `CbsLean/VWCarryEulerian.lean` | Eulerian / carry bijection on mixed-radix VW digit boxes (`CbsLean.VWEulerian`): triangular negative-remainder bijection `negModMap`/`invNegModMap` (`negModEquiv`), Savage-Schuster ascent equality `closedExponent_eq_ascK`, carry-count separation `closedExponent_eq_carryCount_add_mod_ne_zero`, `h^*`-polynomial coefficient identity `hStarCoeff_eq_card_ascK`, and constant-width `k >= 2` cyclic-chain bijection (`cyclicDiff_cyclicChain`, `cyclicChain_cyclicDiff`, `constWidth_dec_eq_closedExponent`) |
+| `CbsLean/OpenProb1.lean` | **v1.4.0 Open Problem 1 core** (`CbsLean.OpenProb1`, 112 public theorems): Macaulay representation words `EntryWord`, greedy suffix matching (`matchDegrees`, `matchingRuleLoop`, `matchingRuleEval`), exact set `exactBandSet`, `E_3` / `E_4` band counts (`E3_band_card`, `E4_band_card`, `E4_iff`), and universal top-minus-two dip bounds (`oversized_prefix`, `top_minus_two_lower`, `top_minus_two_D3_exact`, `U_Dn_beats_W_Dn`, `V_Da_beats_W_Dn`) |
+| `CbsLean/OpenProb1Bridge.lean` | **v1.4.0 exactness bridge, offset recurrences, boundary jump, & slope laws** (`CbsLean.OpenProb1Bridge`, 55 public theorems): `wordComplement` alias (`wordDeficit`), `matchingRuleEval_iff_exact`, `exact_band_card_eq_suffixRuleParams` (`D >= 3, n >= D`), offset-recurrence equivalences (`suffixRuleParams_eq_off`, `suffixRuleParams_eq_V`), explicit `E_5`--`E_25` band laws (`E5_band_card`--`E25_band_card`), exact boundary correction `exact_band_card_D_minus_one` (`D >= 4`, `+ D - 2 + 1_{D=5}`), and slope laws `suffix_slope_step` (`s_{D+1} - s_D in {0, 1}`) & `suffix_slope_plateau_19_35` (`s_D = 12` for `19 <= D <= 35`) |
+| `CbsLean/OpenProb1Asymp.lean` | **v1.4.0 asymptotic band laws & linear cutoff** (`CbsLean.OpenProb1Asymp`, 56 public theorems): `wordExcess` alias (`wordDeficit`), linear top-minus-two optimality `top_minus_two_optimal_linear`, `theorem_A_upper`/`theorem_A_lower`/`theorem_A_band_asymptotic`, symmetric lower bounds `twoTerm_symm_lower`, and limits `delta3_z_limit_1_32`, `delta4_z_limit_1_384`, `delta4_tilde_z_limit_1_48` |
+| `CbsLean/OpenProb1Sharp.lean` | **v1.4.0 sharp cutoff `n_0(D)` at `N_D(n) - 2`** (`CbsLean.OpenProb1Sharp`, 15 public theorems): two-degree prefix rigidity (`alt_gap_factor`, `cheap_prefix_D2_exact`, `cheap_prefix_shape`), `sharp_classification`, sharp threshold `n0_exact D` (`D` for `D <= 7`, `(4*D+1)/3` for `D >= 8`), `top_minus_two_optimal_sharp` / `top_minus_two_exact_sharp` / `top_minus_two_F_nest_exact` (`D >= 4, n >= n0_exact D`), `top_minus_two_sharp_counterexample`, `top_minus_two_sharp_threshold`, and uniqueness `top_minus_two_unique_normalized` |
+| `CbsLean/OpenProb1BandConst.lean` | **v1.4.0 exact sharp band-max constant for all `D >= 3`** (`CbsLean.OpenProb1BandConst`, 23 public theorems): `insert_three_pascal_exact`, `band_max_const_upper`, `band_max_const_lower`, `sharpBandLaw_all_D` (`(D-1)^{D-1} ((D-1)! C_D)^{D-2} = 1`), `D = 4` rational peak exceedance `rationalPeak4_lower_limit` / `delta4_rational_peak_32_1029` (`32/1029 > 1/48`), and all-`D` diagonal limit `delta_z_limit_all_D` (`1 / (4^{D-1} (D-1)!)`) |
 
 All results compile with **zero `sorry`** and no additional axioms.
 
 ## Build
 
-Requires [elan](https://github.com/leanprover/elan); the toolchain is pinned in `lean-toolchain` (Lean 4 v4.28.0, mathlib via `lake-manifest.json`).
+Requires [elan](https://github.com/leanprover/elan); the toolchain is pinned in `lean-toolchain` (Lean 4 v4.28.0, mathlib via `lake-manifest.json`). Note that `lakefile.toml` keeps upstream `ac84e5d` package metadata (`version = "0.1.0"`) byte-identical; the Lean formalization release is `v1.4.0` (`v1.4.0-openprob1`, part of the CBS-7 release bundle `1.0.0`) under `CC-BY-4.0` matching upstream `ac84e5d`.
 
 ```
 lake build
+lake env lean axcheck.lean
 ```
 
-Last verified full build: 2026-12-10 (8047 jobs, success; the only warnings are two
-pre-existing linter warnings in `Rigidity.lean`).
+Last verified full build (`v1.4.0-openprob1`, rebased on `ac84e5d`): 2026-12-14 (`8052` jobs, exit `0`, `0` errors, `17` linter warnings: `2` in `Rigidity.lean`, `1` in `OpenProb1Bridge.lean`, `13` in `OpenProb1Sharp.lean`, `1` in `OpenProb1BandConst.lean`) and full `axcheck.lean` / `axcheck.log` audit (`488` `#print axioms` checks covering `487` public theorems across `v1.3.0`--`v1.4.0` plus `negModEquiv`; `ENV_SCAN checked=5766 sorryAx=0 Lean.ofReduceBool=0 Lean.trustCompiler=0 customAxiomObjects=0 nonStdDecls=0 classical=1777 noChoice=3989`).
 
 ## Relation to the papers
 
@@ -186,3 +198,19 @@ Three core modules extend the formalization above `v1.2.0`/`v1.2.1` (`Macaulay.P
 | `CbsLean/VWCarryEulerian.lean` (`CbsLean.VWEulerian`) | `negModMap_mem_digitBox`, `invNegModMap_mem_digitBox`, `invNegModMap_negModMap`, `negModMap_invNegModMap`, `negModEquiv`, `closedExponent_eq_ascK`, `closedExponent_eq_carryCount_add_mod_ne_zero`, `hStarCoeff_eq_card_ascK`, `cyclicChain_mem`, `cyclicDiff_cyclicChain`, `cyclicChain_cyclicDiff`, `constWidth_dec_eq_closedExponent` |
 
 All three modules build with zero `sorry` and zero warnings under Lean 4 `v4.28.0`; `#print axioms` on the theorems listed above reports only `[propext, Classical.choice, Quot.sound]`. Note that `TailDominatedTrees.lean` proves the tree-class inclusions `TD_L ⊆ G_L ⊆ N_L` for all `L` (`td_subset_classG`, `classG_subset_classN`; coinciding at `L = 0, 1` and strictly separated `TD_3 ⊊ G_3 ⊊ N_3` at height `L = 3` by `strict_hierarchy_witnesses`) and shows that every tree in `N_L` satisfies `Macaulay.Phi d` and `Macaulay.up d` growth (`classN_growth`); whether arbitrary VW trees belong to `N_L` remains open.
+
+## `v1.4.0`: Open Problem 1, Sharp Cutoffs, Band Constants, and Higher-`D` Exactness
+
+Release `v1.4.0` (`v1.4.0-openprob1`, licensed under `CC-BY-4.0` matching upstream `ac84e5d`; `lakefile.toml` keeps upstream package version `0.1.0` byte-identical, within CBS-7 bundle `1.0.0`) rebases five new Open Problem 1 (`CBS-O04`) modules onto official upstream `v1.3.0` (`ac84e5d`), preserving all 20 upstream `CbsLean/*.lean` files, scratch files, `lean-toolchain`, `lake-manifest.json`, and `lakefile.toml` byte-identically:
+
+| Module | Public Theorems | Key Theorems |
+|---|---:|---|
+| `CbsLean/OpenProb1.lean` (`CbsLean.OpenProb1`) | **112** | `Phi_hD_le_hD1`, `evalWord_eq_Phi_iff_canonical`, `canonical_word_unique`, `E3_band_card`, `E3_cum_card`, `E4_band_card`, `E4_cum_card`, `oversized_prefix_ambient`, `top_minus_two_lower`, `U_Dn_beats_W_Dn`, `V_Da_beats_W_Dn`, `D3_six_hole_obstruction` |
+| `CbsLean/OpenProb1Bridge.lean` (`CbsLean.OpenProb1Bridge`) | **55** | `wordComplement` (`wordDeficit`), `matchingRuleEval_iff_exact`, `exact_band_card_eq_suffixRuleParams`, `suffixRuleParams_eq_off`, `suffixRuleParams_eq_V`, `E5_band_card`--`E25_band_card`, `exact_band_card_D_minus_one`, `suffix_slope_step`, `suffix_slope_plateau_19_35` |
+| `CbsLean/OpenProb1Asymp.lean` (`CbsLean.OpenProb1Asymp`) | **56** | `wordExcess` (`wordDeficit`), `top_minus_two_optimal_linear`, `theorem_A_upper`, `theorem_A_lower`, `theorem_A_band_asymptotic`, `twoTerm_symm_lower`, `delta3_z_limit_1_32`, `delta4_z_limit_1_384`, `delta4_tilde_z_limit_1_48` |
+| `CbsLean/OpenProb1Sharp.lean` (`CbsLean.OpenProb1Sharp`) | **15** | `n0_exact`, `rigidity_margin`, `alt_gap_factor`, `sharp_classification`, `top_minus_two_optimal_sharp`, `top_minus_two_exact_sharp`, `top_minus_two_F_nest_exact`, `top_minus_two_sharp_counterexample`, `top_minus_two_sharp_threshold`, `top_minus_two_unique_normalized` |
+| `CbsLean/OpenProb1BandConst.lean` (`CbsLean.OpenProb1BandConst`) | **23** | `insert_three_pascal_exact`, `band_max_const_upper`, `band_max_const_lower`, `sharpBandLaw_all_D`, `rationalPeak4_lower_limit`, `delta4_rational_peak_32_1029`, `delta_z_limit_all_D` |
+
+### Disambiguation & Axiom Audit (`axcheck.lean` / `axcheck.log`)
+- Existing declarations `CbsLean.CbMax.Phi` (`CbMaximality.lean`) and `CbsLean.Macaulay.Phi` (`NestedChainsComplement.lean`) remain completely untouched; all `OpenProb1*` modules and `axcheck.lean` use `open ... hiding Phi` and qualify `Macaulay.Phi` / `CbMax.Phi` explicitly.
+- `axcheck.lean` verifies disambiguation and runs `#print axioms` on all `487` public theorems across `v1.3.0` (`46 + 161 + 19 = 226`) and `v1.4.0` (`112 + 55 + 56 + 15 + 23 = 261`) plus `CbsLean.VWEulerian.negModEquiv` (`488` declarations total; only `propext`, `Classical.choice`, `Quot.sound`), followed by a full environment `Lean.collectAxioms` scan (`ENV_SCAN checked=5766 sorryAx=0 Lean.ofReduceBool=0 Lean.trustCompiler=0 customAxiomObjects=0 nonStdDecls=0 classical=1777 noChoice=3989`).

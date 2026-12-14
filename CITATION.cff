@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite it as below. lakefile.toml preserves upstream ac84e5d package metadata (version 0.1.0) byte-identical; formalization release is v1.4.0 (within CBS-7 bundle 1.0.0) under CC-BY-4.0 matching upstream ac84e5d."
 title: "cbs-lean: Lean 4 formalization for the coffee bean problem"
 authors:
   - family-names: Yang
     given-names: Won Chul
+    email: "wcy0969@gmail.com"
     orcid: "https://orcid.org/0009-0004-6447-2688"
-version: 1.3.0
+version: 1.4.0
 date-released: 2026-12-14
 doi: 10.5281/zenodo.22070763
 repository-code: "https://github.com/ycmath/cbs-lean"

@@ -1,13 +1,13 @@
 {
   "upload_type": "software",
-  "title": "ycmath/cbs-lean: v1.3.0 — Macaulay deficits, tail-dominated trees, and VW carry–Eulerian bijection",
+  "title": "ycmath/cbs-lean: v1.4.0 — Open Problem 1, sharp thresholds, band-max constants, and higher-D exactness",
   "creators": [
     {
       "name": "Yang, Won Chul",
       "orcid": "0009-0004-6447-2688"
     }
   ],
-  "description": "Lean 4 formalization for the coffee-bean (CBS) paper series. Release v1.3.0 extends v1.2.0/v1.2.1 with three core modules totaling 226 new public theorems: arithmetic identities, exact box-complement deficit duality, Kruskal–Katona shadow peeling, and box-minimization theory for Macaulay.Phi and Macaulay.up (MacaulayDeficits); tail-dominated ordered trees, the tree-class hierarchy TD_L ⊆ G_L ⊆ N_L (strict TD_3 ⊊ G_3 ⊊ N_3 at height L = 3), Clements–Lindström colex minimality, and Macaulay.Phi growth (TailDominatedTrees); and the triangular negative-remainder carry–Eulerian bijection on variable-width mixed-radix digit boxes together with the cyclic-chain bijection for constant widths k ≥ 2 (VWCarryEulerian). Earlier modules are unchanged beyond v1.2.1. Pinned toolchain: Lean 4.28.0 with Mathlib v4.28.0; zero sorry; #print axioms reports only axioms within propext, Classical.choice, Quot.sound.",
+  "description": "Lean 4 formalization for the coffee-bean (CBS) paper series. Release v1.4.0 extends v1.3.0 (commit ac84e5d) with five Open Problem 1 modules totaling 261 new public theorems (487 audited v1.3.0–v1.4.0 theorems total plus negModEquiv): Macaulay representation words, greedy suffix matching, E_3/E_4 band counts, and universal top-minus-two dip bounds (OpenProb1); exact-band semantic bridge, offset-recurrence equivalences, concrete E_5–E_25 band laws, exact n = D - 1 boundary jump, and slope laws s_{D+1} - s_D in {0, 1} and s_D = 12 on 19 <= D <= 35 (OpenProb1Bridge); asymptotic band bounds, Theorem A, and exact leading limits 1/32, 1/384, and 1/48 (OpenProb1Asymp); sharp exact cutoff n_0(D) and normalized uniqueness for all D >= 4 (OpenProb1Sharp); and the exact sharp band-maximal constant C_D = 1/((D-1)! (D-1)^{(D-1)/(D-2)}), D = 4 rational peak 32/1029 > 1/48, and all-D diagonal limit 1/(4^{D-1} (D-1)!) (OpenProb1BandConst). All 20 upstream v1.0–v1.3.0 CbsLean modules, scratch files, lean-toolchain, lake-manifest.json, and lakefile.toml (package version 0.1.0) are byte-identical to ac84e5d; formalization release is v1.4.0 (within CBS-7 bundle 1.0.0) under CC-BY-4.0 matching upstream ac84e5d. Pinned toolchain: Lean 4.28.0 with Mathlib v4.28.0; zero sorry; #print axioms and ENV_SCAN report only propext, Classical.choice, Quot.sound.",
   "license": "cc-by-4.0",
   "keywords": [
     "Lean 4",
@@ -26,19 +26,37 @@
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.22740806",
+      "identifier": "10.5281/zenodo.25046132",
       "relation": "isSupplementTo",
       "resource_type": "publication-preprint",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25046132",
+      "identifier": "10.5281/zenodo.25182279",
       "relation": "isSupplementTo",
-      "resource_type": "publication-workingpaper",
+      "resource_type": "publication-preprint",
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/ycmath/cbs-lean/tree/v1.3.0",
+      "identifier": "10.5281/zenodo.25182657",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25173822",
+      "relation": "isNewVersionOf",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22070763",
+      "relation": "isVersionOf",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/ycmath/cbs-lean/tree/v1.4.0-openprob1",
       "relation": "isIdenticalTo",
       "scheme": "url"
     }
