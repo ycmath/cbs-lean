@@ -17,9 +17,9 @@ The software version series is archived at
 [doi:10.5281/zenodo.22070763](https://doi.org/10.5281/zenodo.22070763).
 Archived releases: [v1.0.0](https://doi.org/10.5281/zenodo.22070764) (baseline
 and VW numerator modules), [v1.1.0](https://doi.org/10.5281/zenodo.22741194)
-(2026-09-14, adds the six `Cb*` maximality modules) and [v1.2.0](https://doi.org/10.5281/zenodo.23374238) (2026-10-14, adds the Macaulay
+(2026-09-14, adds the six `Cb*` maximality modules), [v1.2.0](https://doi.org/10.5281/zenodo.23374238) (2026-10-14, adds the Macaulay
 modules `MacaulayOps`, `PathCount`, `NestedChains`, `NestedChainsStrict`,
-`NestedChainsComplement`, `NestedChainsWords`, `LectureHallMacaulay`, `CbMacaulay`).
+`NestedChainsComplement`, `NestedChainsWords`, `LectureHallMacaulay`, `CbMacaulay`), and v1.3.0 (adds `MacaulayDeficits`, `TailDominatedTrees`, `VWCarryEulerian`).
 Cite the concept DOI above, or the version DOI of the release you used.
 The memory and VW links above are concept DOIs for their version series;
 the inspected paper versions are respectively
@@ -47,6 +47,9 @@ the inspected paper versions are respectively
 | `CbsLean/NestedChainsWords.lean` | **Theorem 4.3 for every word** of strict and weak relations: `ε`-chain counts `hW` (`hW_eq_card`, `hW_false`, `hW_true`), identity (2) `hW_weak_eq`, and `complement_word_le`, `complement_word_lt`, with the corresponding extensions of Theorems 3.1 and 3.4 (`macaulay_word_le`, `kk_word_lt`) |
 | `CbsLean/LectureHallMacaulay.lean` | **Corollary 6.1** (Macaulay inequalities): lattice-point counts of `s`-lecture hall polytopes (`lhClosed`, `lhHalfOpen`, identified with the lattice-point sets by `lhClosed_eq_card`, `lhHalfOpen_eq_card`) satisfy `up D (h_s(D)) ≤ h_s(D + 1)` for positive nondecreasing `s`, closed and half-open (`lh_reverse_macaulay`, `lh_reverse_macaulay_halfOpen`, and the finite-prefix forms `…_of_prefix`); ceiling maps `ceilStep`, lifts `lift`, nested sets `lhSets`, count identity `ends_lhSets` |
 | `CbsLean/CbMacaulay.lean` | **Corollary 7.2**: the room multisets are the rooms of half-open lecture hall points (`rooms_succ_eq_map`, `count_lastMS`), so `shell w l = h°_w(l + 1)` (`shell_eq_lhHalfOpen`) and `1 + cumShell w d = h_w(d)` (`one_add_cumShell`); reverse Macaulay growth of shells and cumulative counts (`shell_reverse_macaulay`, `cumulative_reverse_macaulay`), single crossing against maximal Macaulay growth (`single_crossing`), and a second proof of cb maximality, `cb_maximality_macaulay`, with the same statement as `cb_maximality` and no effective width |
+| `CbsLean/MacaulayDeficits.lean` | Arithmetic identities and box-minimization theory for `Macaulay.Phi` and `Macaulay.up` (`CbsLean.MacaulayDeficits`): superadditivity/subadditivity (`up_add`, `kk_superadd`, `low_subadd`, `S_superadd`, `up_antitone_deg`), Kruskal–Katona shadow `kappaSet` and Galois bridge (`le_S_iff_add_kappaSet`, `kappaSet_peel`), Lemma M (`lemmaM`), large-box monotonicity (`phi_le_largeBox`, `phi_le_largeBox_kk`), exact box-complement deficit duality (`deficit_duality`), box-minimization lower/exact bounds (`box_min_le`, `box_min_witness`), and the non-recursive peeling bound (`phi_peel_of_box`, `phi_subadditive_peel`) |
+| `CbsLean/TailDominatedTrees.lean` | Tail-dominated ordered trees `OrdTree` and hierarchy `TD_L ⊆ G_L ⊆ N_L` (`CbsLean.TailDom`, strict `TD_3 ⊊ G_3 ⊊ N_3` at `L = 3`): pruning closure `td_prune`/`leftSub_prune`, `(R_D)` room growth and `Macaulay.Phi`/`Macaulay.up` bounds (`growth_of_td_and_R`, `td_growth`), path-augmentation `augmentPlus_isTD` (`cumul_growth_of_td`, `cb_maximality_of_td`), `W_h` downset correspondence (`downsetOfTree_isWhDownset`, `treeOfDownset_isTD`), Clements–Lindström extremal minimum `td_min_eq_Phi`, threshold/width-threshold growth (`thresholdTree_isTD`, `threshold_growth`, `fw_growth`), and the `TD_L ⊆ G_L ⊆ N_L` hierarchy (strict at `L = 3`: `td_subset_classG`, `classG_subset_classN`, `reduction_F`, `mu_eq_Phi`, `classN_growth`, `strict_hierarchy_witnesses`) |
+| `CbsLean/VWCarryEulerian.lean` | Eulerian / carry bijection on mixed-radix VW digit boxes (`CbsLean.VWEulerian`): triangular negative-remainder bijection `negModMap`/`invNegModMap` (`negModEquiv`), Savage–Schuster ascent equality `closedExponent_eq_ascK`, carry-count separation `closedExponent_eq_carryCount_add_mod_ne_zero`, `h^*`-polynomial coefficient identity `hStarCoeff_eq_card_ascK`, and constant-width `k ≥ 2` cyclic-chain bijection (`cyclicDiff_cyclicChain`, `cyclicChain_cyclicDiff`, `constWidth_dec_eq_closedExponent`) |
 
 All results compile with **zero `sorry`** and no additional axioms.
 
@@ -58,7 +61,7 @@ Requires [elan](https://github.com/leanprover/elan); the toolchain is pinned in 
 lake build
 ```
 
-Last verified full build: 2026-10-14 (8042 jobs, success; the only warnings are two
+Last verified full build: 2026-12-10 (8047 jobs, success; the only warnings are two
 pre-existing linter warnings in `Rigidity.lean`).
 
 ## Relation to the papers
@@ -171,3 +174,15 @@ term at a time.
 effective width `kappa` nor the predicates `Wpred`/`Lam`/`Ppred`. All eight files build with zero
 `sorry`; `#print axioms` on the theorems above reports only `propext`, `Classical.choice`,
 `Quot.sound`. Paper numbers refer to version 1.0 of 2026-10-14 ([doi:10.5281/zenodo.23373846](https://doi.org/10.5281/zenodo.23373846), 19 pages).
+
+## `v1.3.0`: Macaulay deficits, tail-dominated trees, and VW Eulerian carry bijection
+
+Three core modules extend the formalization above `v1.2.0`/`v1.2.1` (`Macaulay.Phi` and `Macaulay.Lmax` remain defined in `NestedChainsComplement.lean`):
+
+| Module | Key theorems |
+|---|---|
+| `CbsLean/MacaulayDeficits.lean` (`CbsLean.MacaulayDeficits`) | `up_add`, `kk_superadd`, `low_subadd`, `S_superadd`, `up_antitone_deg`, `le_S_iff_add_kappaSet`, `lemmaM`, `phi_le_largeBox`, `phi_le_largeBox_kk`, `deficit_duality`, `kappaSet_peel`, `box_min_le`, `box_min_witness`, `phi_peel_of_box`, `phi_subadditive_peel` |
+| `CbsLean/TailDominatedTrees.lean` (`CbsLean.TailDom`) | `td_prune`, `leftSub_prune`, `growth_of_td_and_R`, `td_growth`, `augmentPlus_isTD`, `cumul_growth_of_td`, `cb_maximality_of_td`, `downsetOfTree_isWhDownset`, `treeOfDownset_isTD`, `colexInit_sum_one_add_head`, `td_min_eq_Phi`, `thresholdTree_isTD`, `threshold_growth`, `fw_growth`, `td_subset_classG`, `classG_subset_classN`, `reduction_F`, `mu_eq_Phi`, `classN_growth`, `strict_hierarchy_witnesses` |
+| `CbsLean/VWCarryEulerian.lean` (`CbsLean.VWEulerian`) | `negModMap_mem_digitBox`, `invNegModMap_mem_digitBox`, `invNegModMap_negModMap`, `negModMap_invNegModMap`, `negModEquiv`, `closedExponent_eq_ascK`, `closedExponent_eq_carryCount_add_mod_ne_zero`, `hStarCoeff_eq_card_ascK`, `cyclicChain_mem`, `cyclicDiff_cyclicChain`, `cyclicChain_cyclicDiff`, `constWidth_dec_eq_closedExponent` |
+
+All three modules build with zero `sorry` and zero warnings under Lean 4 `v4.28.0`; `#print axioms` on the theorems listed above reports only `[propext, Classical.choice, Quot.sound]`. Note that `TailDominatedTrees.lean` proves the tree-class inclusions `TD_L ⊆ G_L ⊆ N_L` for all `L` (`td_subset_classG`, `classG_subset_classN`; coinciding at `L = 0, 1` and strictly separated `TD_3 ⊊ G_3 ⊊ N_3` at height `L = 3` by `strict_hierarchy_witnesses`) and shows that every tree in `N_L` satisfies `Macaulay.Phi d` and `Macaulay.up d` growth (`classN_growth`); whether arbitrary VW trees belong to `N_L` remains open.

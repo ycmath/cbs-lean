@@ -15,3 +15,6 @@ import CbsLean.NestedChainsComplement
 import CbsLean.NestedChainsWords
 import CbsLean.LectureHallMacaulay
 import CbsLean.CbMacaulay
+import CbsLean.MacaulayDeficits
+import CbsLean.TailDominatedTrees
+import CbsLean.VWCarryEulerian
