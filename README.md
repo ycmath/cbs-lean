@@ -17,6 +17,10 @@ Companion Lean 4 development for the CBS paper series:
   [doi:10.5281/zenodo.25182279](https://doi.org/10.5281/zenodo.25182279))
 - *Artinian Hyperplane Restriction, Box Minimization, and Characteristic Thresholds* (`CBS-5`,
   preprint: [doi:10.5281/zenodo.25182657](https://doi.org/10.5281/zenodo.25182657))
+- *Sharp Excess Constants, Exact Linear Cutoffs, and Boundary Laws for Nested Multichain Systems*
+  (`CBS-7`, preprint: [doi:10.5281/zenodo.25220714](https://doi.org/10.5281/zenodo.25220714))
+- *Slope Spectra, Higher-Dimensional Second-Order Excess, and Mixed-Word Laws for Nested Multichain Systems*
+  (`CBS-8`, companion manuscript)
 
 **Author:** Won Chul Yang (`wcy0969@gmail.com`, ORCID: `0009-0004-6447-2688`)
 
@@ -26,7 +30,7 @@ Archived releases: [v1.0.0](https://doi.org/10.5281/zenodo.22070764) (baseline
 and VW numerator modules), [v1.1.0](https://doi.org/10.5281/zenodo.22741194)
 (2026-09-14, adds the six `Cb*` maximality modules), [v1.2.0](https://doi.org/10.5281/zenodo.23374238) (2026-10-14, adds the Macaulay
 modules `MacaulayOps`, `PathCount`, `NestedChains`, `NestedChainsStrict`,
-`NestedChainsComplement`, `NestedChainsWords`, `LectureHallMacaulay`, `CbMacaulay`), [v1.3.0](https://doi.org/10.5281/zenodo.25173822) (commit `ac84e5d`, adds `MacaulayDeficits`, `TailDominatedTrees`, `VWCarryEulerian`), and **v1.4.0** (`v1.4.0-openprob1`, extends `v1.3.0` with `OpenProb1`, `OpenProb1Bridge`, `OpenProb1Asymp`, `OpenProb1Sharp`, `OpenProb1BandConst`).
+`NestedChainsComplement`, `NestedChainsWords`, `LectureHallMacaulay`, `CbMacaulay`), [v1.3.0](https://doi.org/10.5281/zenodo.25173822) (commit `ac84e5d`, adds `MacaulayDeficits`, `TailDominatedTrees`, `VWCarryEulerian`), [v1.4.0](https://doi.org/10.5281/zenodo.25220112) (commit `510a70f`, 2026-12-15, adds `OpenProb1`, `OpenProb1Bridge`, `OpenProb1Asymp`, `OpenProb1Sharp`, `OpenProb1BandConst`), and **v1.5.0** (`v1.5.0-slope-mixed`, extends `v1.4.0` with `OpenProb1SlopeTheory` and `OpenProb1MixedWords`).
 Cite the concept DOI above, or the version DOI of the release you used.
 The memory and VW links above are concept DOIs for their version series;
 the inspected paper versions are respectively
@@ -62,19 +66,21 @@ the inspected paper versions are respectively
 | `CbsLean/OpenProb1Asymp.lean` | **v1.4.0 asymptotic band laws & linear cutoff** (`CbsLean.OpenProb1Asymp`, 56 public theorems): `wordExcess` alias (`wordDeficit`), linear top-minus-two optimality `top_minus_two_optimal_linear`, `theorem_A_upper`/`theorem_A_lower`/`theorem_A_band_asymptotic`, symmetric lower bounds `twoTerm_symm_lower`, and limits `delta3_z_limit_1_32`, `delta4_z_limit_1_384`, `delta4_tilde_z_limit_1_48` |
 | `CbsLean/OpenProb1Sharp.lean` | **v1.4.0 sharp cutoff `n_0(D)` at `N_D(n) - 2`** (`CbsLean.OpenProb1Sharp`, 15 public theorems): two-degree prefix rigidity (`alt_gap_factor`, `cheap_prefix_D2_exact`, `cheap_prefix_shape`), `sharp_classification`, sharp threshold `n0_exact D` (`D` for `D <= 7`, `(4*D+1)/3` for `D >= 8`), `top_minus_two_optimal_sharp` / `top_minus_two_exact_sharp` / `top_minus_two_F_nest_exact` (`D >= 4, n >= n0_exact D`), `top_minus_two_sharp_counterexample`, `top_minus_two_sharp_threshold`, and uniqueness `top_minus_two_unique_normalized` |
 | `CbsLean/OpenProb1BandConst.lean` | **v1.4.0 exact sharp band-max constant for all `D >= 3`** (`CbsLean.OpenProb1BandConst`, 23 public theorems): `insert_three_pascal_exact`, `band_max_const_upper`, `band_max_const_lower`, `sharpBandLaw_all_D` (`(D-1)^{D-1} ((D-1)! C_D)^{D-2} = 1`), `D = 4` rational peak exceedance `rationalPeak4_lower_limit` / `delta4_rational_peak_32_1029` (`32/1029 > 1/48`), and all-`D` diagonal limit `delta_z_limit_all_D` (`1 / (4^{D-1} (D-1)!)`) |
+| `CbsLean/OpenProb1SlopeTheory.lean` | **v1.5.0 exact slope & intercept structure theory** (`CbsLean.OpenProb1SlopeTheory`, 58 public theorems): order invariance and binomial-moment calculus for `rawMatch`/`offMatch` (`rawMatch_perm_invariant`, `offMatch_perm_invariant`, `offMatch_binomMoment_rec`), queue-free alternating binomial recurrence (`evalD_altBinom_rec`, `evalD_altBinom_rec_one`), wrap-around and twin identities (`wrapAround_exact`, `twin_a2_eq_a1`), shortlex slope bijection and plateau length laws (`jumpDim_strictMono`, `slope_eq_iff`, `plateauLen_eq_sub`, `plateau_len_odd_eq_one`, `plateau_len_pow2_eq_one`, `plateau_len_mod4_eq`, `plateau_len_mod8_eq`, `plateau_len_examples`), and exact intercept formula & step law (`intercept_exact_formula`, `intercept_step_law`, `intercept_step_plateau_ge_three`) |
+| `CbsLean/OpenProb1MixedWords.lean` | **v1.5.0 mixed-word equivalence and general-`D` hole/dip laws** (`CbsLean.OpenProb1MixedWords`, 46 public theorems): elementary transvections and cut factorization (`transv_comm`, `stepMixed_le_eq_U_comp_L`, `stepMixed_lt_eq_L_comp_U`), constructive word translations (`translateLeToLt_preserves_all`, `translateLtToLe_preserves_tail`), exact weak-final realizable-pair invariance (`realizablePairs_eq_allLe`), exact mixed minima (`F_nest` for weak final relation, exact shift `F_nest - x` for strict final relation) and identical excess `delta` across all `2^D` relation words (`F_mixed_le_eq_F_nest`, `F_mixed_lt_eq_F_nest_sub`, `delta_mixed_le_eq_delta_nest`, `delta_mixed_lt_eq_delta_nest`, `F_mixed_lt_drop_iff`), and linear-threshold general-`D` simplex-hole obstruction, boundary-hole dip, and two-parameter dip laws (`generalD_hole_obstruction`, `generalD_boundary_hole_dip`, `generalD_twoParam_dip`) |
 
 All results compile with **zero `sorry`** and no additional axioms.
 
 ## Build
 
-Requires [elan](https://github.com/leanprover/elan); the toolchain is pinned in `lean-toolchain` (Lean 4 v4.28.0, mathlib via `lake-manifest.json`). Note that `lakefile.toml` keeps upstream `ac84e5d` package metadata (`version = "0.1.0"`) byte-identical; the Lean formalization release is `v1.4.0` (`v1.4.0-openprob1`, part of the CBS-7 release bundle `1.0.0`) under `CC-BY-4.0` matching upstream `ac84e5d`.
+Requires [elan](https://github.com/leanprover/elan); the toolchain is pinned in `lean-toolchain` (Lean 4 v4.28.0, mathlib via `lake-manifest.json`). Note that `lakefile.toml` keeps upstream `510a70f` / `ac84e5d` package metadata (`version = "0.1.0"`) byte-identical; the Lean formalization release is `v1.5.0` (`v1.5.0-slope-mixed`, part of the CBS-8 release bundle `1.0.0`) under `CC-BY-4.0` matching upstream `510a70f`.
 
 ```
 lake build
 lake env lean axcheck.lean
 ```
 
-Last verified full build (`v1.4.0-openprob1`, rebased on `ac84e5d`): 2026-12-14 (`8052` jobs, exit `0`, `0` errors, `17` linter warnings: `2` in `Rigidity.lean`, `1` in `OpenProb1Bridge.lean`, `13` in `OpenProb1Sharp.lean`, `1` in `OpenProb1BandConst.lean`) and full `axcheck.lean` / `axcheck.log` audit (`488` `#print axioms` checks covering `487` public theorems across `v1.3.0`--`v1.4.0` plus `negModEquiv`; `ENV_SCAN checked=5766 sorryAx=0 Lean.ofReduceBool=0 Lean.trustCompiler=0 customAxiomObjects=0 nonStdDecls=0 classical=1777 noChoice=3989`).
+Last verified full build (`v1.5.0-slope-mixed`, extending `510a70f`): 2026-12-16 (`8054` jobs, exit `0`, `0` errors, **`0` warnings on both new `v1.5.0` modules `OpenProb1SlopeTheory.lean` and `OpenProb1MixedWords.lean`**; only the `17` pre-existing upstream `510a70f` linter warnings replayed from byte-identical `Rigidity.lean` (2), `OpenProb1Bridge.lean` (1), `OpenProb1Sharp.lean` (13), and `OpenProb1BandConst.lean` (1)) and full `axcheck.lean` / `axcheck.log` audit (`592` `#print axioms` checks covering `591` public theorems across `v1.3.0`--`v1.5.0` plus `negModEquiv`; `ENV_SCAN checked=6378 sorryAx=0 Lean.ofReduceBool=0 Lean.trustCompiler=0 customAxiomObjects=0 nonStdDecls=0 classical=1986 noChoice=4392`).
 
 ## Relation to the papers
 
@@ -211,6 +217,17 @@ Release `v1.4.0` (`v1.4.0-openprob1`, licensed under `CC-BY-4.0` matching upstre
 | `CbsLean/OpenProb1Sharp.lean` (`CbsLean.OpenProb1Sharp`) | **15** | `n0_exact`, `rigidity_margin`, `alt_gap_factor`, `sharp_classification`, `top_minus_two_optimal_sharp`, `top_minus_two_exact_sharp`, `top_minus_two_F_nest_exact`, `top_minus_two_sharp_counterexample`, `top_minus_two_sharp_threshold`, `top_minus_two_unique_normalized` |
 | `CbsLean/OpenProb1BandConst.lean` (`CbsLean.OpenProb1BandConst`) | **23** | `insert_three_pascal_exact`, `band_max_const_upper`, `band_max_const_lower`, `sharpBandLaw_all_D`, `rationalPeak4_lower_limit`, `delta4_rational_peak_32_1029`, `delta_z_limit_all_D` |
 
+## `v1.5.0`: Exact Slope/Intercept Structure Theory and Mixed-Word Equivalence
+
+Release `v1.5.0` (`v1.5.0-slope-mixed`, licensed under `CC-BY-4.0` matching upstream `510a70f`; `lakefile.toml` keeps upstream package version `0.1.0` byte-identical, within CBS-8 bundle `1.0.0`) extends official upstream `v1.4.0` (`510a70f`, [doi:10.5281/zenodo.25220112](https://doi.org/10.5281/zenodo.25220112)) with two new Open Problem 1 extension modules (`104` new public theorems, `0` warnings, `0` `sorry`), preserving all `25` upstream `v1.4.0` `CbsLean/*.lean` files, `Scratch*.lean`, `lean-toolchain`, `lake-manifest.json`, `lakefile.toml`, and `.github/` workflows 100% byte-identical to `510a70f`:
+
+| Module | Public Theorems | Key Theorems |
+|---|---:|---|
+| `CbsLean/OpenProb1SlopeTheory.lean` (`CbsLean.OpenProb1SlopeTheory`) | **58** | `rawMatch_perm_invariant`, `offMatch_perm_invariant`, `rawMatch_binomMoment_rec`, `offMatch_binomMoment_rec`, `evalD_altBinom_rec`, `evalD_altBinom_rec_one`, `wrapAround_exact`, `twin_a2_eq_a1`, `jumpDim_strictMono`, `slope_eq_iff`, `plateauLen_eq_sub`, `plateau_len_odd_eq_one`, `plateau_len_pow2_eq_one`, `plateau_len_mod4_eq`, `plateau_len_mod8_eq`, `plateau_len_examples`, `intercept_exact_formula`, `intercept_step_law`, `intercept_step_plateau_ge_three` |
+| `CbsLean/OpenProb1MixedWords.lean` (`CbsLean.OpenProb1MixedWords`) | **46** | `transv_comm`, `stepMixed_le_eq_U_comp_L`, `stepMixed_lt_eq_L_comp_U`, `translateLeToLt_preserves_all`, `translateLtToLe_preserves_tail`, `hW_wordSets_eq_evalMixed`, `realizablePairs_eq_allLe`, `F_mixed_le_eq_F_nest`, `F_mixed_lt_eq_F_nest_sub`, `delta_mixed_le_eq_delta_nest`, `delta_mixed_lt_eq_delta_nest`, `F_mixed_lt_drop_iff`, `generalD_hole_obstruction`, `generalD_boundary_hole_dip`, `generalD_twoParam_dip` |
+
+Scope note on thresholds: `OpenProb1MixedWords.lean` proves `generalD_hole_obstruction` and `generalD_boundary_hole_dip` for `2 * c + 1 ≤ n` and `generalD_twoParam_dip` for `2 * (N_binom (D - 1) k + 2) + 1 ≤ n`; the sharpened thresholds `n ≥ N_{D-1}(k) + 2` (`k ≥ 3`) / `n ≥ D + 3` (`k = 2`) and the eventual exact affine fixed-complement law are proved in the companion CBS-8 manuscript and checked in its standalone Python verification suite.
+
 ### Disambiguation & Axiom Audit (`axcheck.lean` / `axcheck.log`)
 - Existing declarations `CbsLean.CbMax.Phi` (`CbMaximality.lean`) and `CbsLean.Macaulay.Phi` (`NestedChainsComplement.lean`) remain completely untouched; all `OpenProb1*` modules and `axcheck.lean` use `open ... hiding Phi` and qualify `Macaulay.Phi` / `CbMax.Phi` explicitly.
-- `axcheck.lean` verifies disambiguation and runs `#print axioms` on all `487` public theorems across `v1.3.0` (`46 + 161 + 19 = 226`) and `v1.4.0` (`112 + 55 + 56 + 15 + 23 = 261`) plus `CbsLean.VWEulerian.negModEquiv` (`488` declarations total; only `propext`, `Classical.choice`, `Quot.sound`), followed by a full environment `Lean.collectAxioms` scan (`ENV_SCAN checked=5766 sorryAx=0 Lean.ofReduceBool=0 Lean.trustCompiler=0 customAxiomObjects=0 nonStdDecls=0 classical=1777 noChoice=3989`).
+- `axcheck.lean` verifies disambiguation and runs `#print axioms` on all `591` public theorems across `v1.3.0` (`46 + 161 + 19 = 226`), `v1.4.0` (`112 + 55 + 56 + 15 + 23 = 261`), and `v1.5.0` (`58 + 46 = 104`) plus `CbsLean.VWEulerian.negModEquiv` (`592` declarations total; only `propext`, `Classical.choice`, `Quot.sound`), followed by a full environment `Lean.collectAxioms` scan (`ENV_SCAN checked=6378 sorryAx=0 Lean.ofReduceBool=0 Lean.trustCompiler=0 customAxiomObjects=0 nonStdDecls=0 classical=1986 noChoice=4392`).

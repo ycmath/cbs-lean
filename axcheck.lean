@@ -2,24 +2,28 @@ import CbsLean
 import Lean
 
 /-!
-# CBS-Lean v1.4.0-openprob1 Axiom & Disambiguation Audit (`axcheck.lean`)
+# CBS-Lean v1.5.0-slope-mixed Axiom & Disambiguation Audit (xcheck.lean)
 
 Verifies:
-1. Non-destructive `Macaulay.Phi` / `CbMax.Phi` disambiguation (`CbMax.Phi`,
-   `Macaulay.Phi`, `NestedChains.Phi_le_sum_prefix`).
-2. `#print axioms` on all 487 public theorems (plus `negModEquiv`, 488 checks total)
-   across the 8 v1.3.0-v1.4.0 modules:
-   `CbsLean.MacaulayDeficits` (`MacaulayDeficits`, 46 theorems),
-   `CbsLean.TailDom` (`TailDominatedTrees`, 161 theorems),
-   `CbsLean.VWEulerian` (`VWCarryEulerian`, 19 theorems + `negModEquiv`),
-   `CbsLean.OpenProb1` (`OpenProb1`, 112 theorems),
-   `CbsLean.OpenProb1Bridge` (`OpenProb1Bridge`, 55 theorems),
-   `CbsLean.OpenProb1Asymp` (`OpenProb1Asymp`, 56 theorems),
-   `CbsLean.OpenProb1Sharp` (`OpenProb1Sharp`, 15 theorems), and
-   `CbsLean.OpenProb1BandConst` (`OpenProb1BandConst`, 23 theorems).
-3. Full `Lean.collectAxioms` environment scan across every `CbsLean.*` declaration
-   confirming `sorryAx = 0`, `Lean.ofReduceBool = 0`, `Lean.trustCompiler = 0`,
-   and custom `axiom = 0`.
+1. Non-destructive Macaulay.Phi / CbMax.Phi disambiguation (CbMax.Phi,
+   Macaulay.Phi, NestedChains.Phi_le_sum_prefix).
+2. #print axioms on all 591 public theorems (plus 
+egModEquiv, 592 checks total)
+   across the 10 v1.3.0-v1.5.0 modules:
+   CbsLean.MacaulayDeficits (MacaulayDeficits, 46 theorems),
+   CbsLean.TailDom (TailDominatedTrees, 161 theorems),
+   CbsLean.VWEulerian (VWCarryEulerian, 19 theorems + 
+egModEquiv),
+   CbsLean.OpenProb1 (OpenProb1, 112 theorems),
+   CbsLean.OpenProb1Bridge (OpenProb1Bridge, 55 theorems),
+   CbsLean.OpenProb1Asymp (OpenProb1Asymp, 56 theorems),
+   CbsLean.OpenProb1Sharp (OpenProb1Sharp, 15 theorems),
+   CbsLean.OpenProb1BandConst (OpenProb1BandConst, 23 theorems),
+   CbsLean.OpenProb1SlopeTheory (OpenProb1SlopeTheory, 58 theorems), and
+   CbsLean.OpenProb1MixedWords (OpenProb1MixedWords, 46 theorems).
+3. Full Lean.collectAxioms environment scan across every CbsLean.* declaration
+   confirming sorryAx = 0, Lean.ofReduceBool = 0, Lean.trustCompiler = 0,
+   and custom xiom = 0.
 -/
 
 open CbsLean.Macaulay hiding Phi
@@ -531,6 +535,114 @@ open CbsLean.Macaulay hiding Phi
 #print axioms CbsLean.OpenProb1BandConst.rationalPeak4_lower_limit
 #print axioms CbsLean.OpenProb1BandConst.delta4_rational_peak_32_1029
 #print axioms CbsLean.OpenProb1BandConst.delta_z_limit_all_D
+
+-- CbsLean.OpenProb1SlopeTheory (58 public theorems)
+#print axioms CbsLean.OpenProb1SlopeTheory.sortAsc_perm_eq
+#print axioms CbsLean.OpenProb1SlopeTheory.rawMatch_fst
+#print axioms CbsLean.OpenProb1SlopeTheory.rawMatch_lt_bounds
+#print axioms CbsLean.OpenProb1SlopeTheory.intv_split
+#print axioms CbsLean.OpenProb1SlopeTheory.rawMatch_perm_decomp
+#print axioms CbsLean.OpenProb1SlopeTheory.rawMatch_perm_invariant
+#print axioms CbsLean.OpenProb1SlopeTheory.offMatch_eq_if_rawMatch
+#print axioms CbsLean.OpenProb1SlopeTheory.offMatch_perm_invariant
+#print axioms CbsLean.OpenProb1SlopeTheory.binomMoment_nil
+#print axioms CbsLean.OpenProb1SlopeTheory.binomMoment_cons
+#print axioms CbsLean.OpenProb1SlopeTheory.binomMoment_append
+#print axioms CbsLean.OpenProb1SlopeTheory.binomMoment_zero
+#print axioms CbsLean.OpenProb1SlopeTheory.binomMoment_perm
+#print axioms CbsLean.OpenProb1SlopeTheory.binomMoment_append_zero
+#print axioms CbsLean.OpenProb1SlopeTheory.rawMatch_binomMoment_rec
+#print axioms CbsLean.OpenProb1SlopeTheory.offMatch_binomMoment_rec
+#print axioms CbsLean.OpenProb1SlopeTheory.rawEval_append
+#print axioms CbsLean.OpenProb1SlopeTheory.evalState_append_singleton
+#print axioms CbsLean.OpenProb1SlopeTheory.evalState_bounds
+#print axioms CbsLean.OpenProb1SlopeTheory.evalC_nil
+#print axioms CbsLean.OpenProb1SlopeTheory.evalD_nil
+#print axioms CbsLean.OpenProb1SlopeTheory.evalD_altBinom_rec
+#print axioms CbsLean.OpenProb1SlopeTheory.evalD_altBinom_rec_one
+#print axioms CbsLean.OpenProb1SlopeTheory.evalD_append_true_eq_false_add_one
+#print axioms CbsLean.OpenProb1SlopeTheory.evalC_false
+#print axioms CbsLean.OpenProb1SlopeTheory.evalC_true
+#print axioms CbsLean.OpenProb1SlopeTheory.wrapAround_exact
+#print axioms CbsLean.OpenProb1SlopeTheory.twin_a2_eq_a1
+#print axioms CbsLean.OpenProb1SlopeTheory.twin_a2_eq_a1_components
+#print axioms CbsLean.OpenProb1SlopeTheory.wordOfNat_one
+#print axioms CbsLean.OpenProb1SlopeTheory.wordOfNat_two_mul
+#print axioms CbsLean.OpenProb1SlopeTheory.wordOfNat_two_mul_add_one
+#print axioms CbsLean.OpenProb1SlopeTheory.wordOfNat_pow_two
+#print axioms CbsLean.OpenProb1SlopeTheory.wordOfNat_pow_two_sub_one
+#print axioms CbsLean.OpenProb1SlopeTheory.natOfWord_nil
+#print axioms CbsLean.OpenProb1SlopeTheory.natOfWord_append_singleton
+#print axioms CbsLean.OpenProb1SlopeTheory.natOfWord_pos
+#print axioms CbsLean.OpenProb1SlopeTheory.natOfWord_bounds
+#print axioms CbsLean.OpenProb1SlopeTheory.natOfWord_wordOfNat
+#print axioms CbsLean.OpenProb1SlopeTheory.wordOfNat_natOfWord
+#print axioms CbsLean.OpenProb1SlopeTheory.jumpDim_strictMono
+#print axioms CbsLean.OpenProb1SlopeTheory.jumpDim_ge_add_two
+#print axioms CbsLean.OpenProb1SlopeTheory.mem_boolWordsList
+#print axioms CbsLean.OpenProb1SlopeTheory.boolWordsList_nodup
+#print axioms CbsLean.OpenProb1SlopeTheory.rawEval_length_lb
+#print axioms CbsLean.OpenProb1SlopeTheory.evalC_len_lb
+#print axioms CbsLean.OpenProb1SlopeTheory.offV_eq_boolSums
+#print axioms CbsLean.OpenProb1SlopeTheory.slope_le_iff
+#print axioms CbsLean.OpenProb1SlopeTheory.slope_eq_iff
+#print axioms CbsLean.OpenProb1SlopeTheory.plateauLen_eq_sub
+#print axioms CbsLean.OpenProb1SlopeTheory.plateau_len_odd_eq_one
+#print axioms CbsLean.OpenProb1SlopeTheory.plateau_len_pow2_eq_one
+#print axioms CbsLean.OpenProb1SlopeTheory.plateau_len_mod4_eq
+#print axioms CbsLean.OpenProb1SlopeTheory.plateau_len_mod8_eq
+#print axioms CbsLean.OpenProb1SlopeTheory.plateau_len_examples
+#print axioms CbsLean.OpenProb1SlopeTheory.intercept_exact_formula
+#print axioms CbsLean.OpenProb1SlopeTheory.intercept_step_law
+#print axioms CbsLean.OpenProb1SlopeTheory.intercept_step_plateau_ge_three
+
+-- CbsLean.OpenProb1MixedWords (46 public theorems)
+#print axioms CbsLean.OpenProb1MixedWords.transv_comm
+#print axioms CbsLean.OpenProb1MixedWords.transv_initState
+#print axioms CbsLean.OpenProb1MixedWords.evalMixedFrom_nil
+#print axioms CbsLean.OpenProb1MixedWords.evalMixedFrom_cons
+#print axioms CbsLean.OpenProb1MixedWords.evalMixedFrom_append
+#print axioms CbsLean.OpenProb1MixedWords.evalMixed_append_singleton
+#print axioms CbsLean.OpenProb1MixedWords.stepMixed_zero
+#print axioms CbsLean.OpenProb1MixedWords.evalMixed_zero
+#print axioms CbsLean.OpenProb1MixedWords.stepMixed_eq_of_lt
+#print axioms CbsLean.OpenProb1MixedWords.stepLow_eq_of_gt
+#print axioms CbsLean.OpenProb1MixedWords.stepMixed_congr
+#print axioms CbsLean.OpenProb1MixedWords.evalMixedFrom_congr
+#print axioms CbsLean.OpenProb1MixedWords.evalMixed_congr
+#print axioms CbsLean.OpenProb1MixedWords.stepMixed_initState_of_ge_two
+#print axioms CbsLean.OpenProb1MixedWords.stepMixed_allFalse_eq_extendCoord
+#print axioms CbsLean.OpenProb1MixedWords.evalMixed_allFalse_eq_evalFun
+#print axioms CbsLean.OpenProb1MixedWords.stepMixed_U_eq
+#print axioms CbsLean.OpenProb1MixedWords.stepMixed_high_eq
+#print axioms CbsLean.OpenProb1MixedWords.stepMixed_le_eq_U_comp_L
+#print axioms CbsLean.OpenProb1MixedWords.stepMixed_lt_eq_L_comp_U
+#print axioms CbsLean.OpenProb1MixedWords.stepLow_comm_stepMixed_high
+#print axioms CbsLean.OpenProb1MixedWords.stepLow_comm_evalMixedFrom_high
+#print axioms CbsLean.OpenProb1MixedWords.evalMixedFrom_high_eq
+#print axioms CbsLean.OpenProb1MixedWords.translateLeToLt_mem
+#print axioms CbsLean.OpenProb1MixedWords.translateLeToLt_preserves_all
+#print axioms CbsLean.OpenProb1MixedWords.stripLeadingGe2_eval
+#print axioms CbsLean.OpenProb1MixedWords.stripLeadingGe2_mem
+#print axioms CbsLean.OpenProb1MixedWords.stripLeadingGe2_valid
+#print axioms CbsLean.OpenProb1MixedWords.translateLtToLe_mem
+#print axioms CbsLean.OpenProb1MixedWords.translateLtToLe_preserves_tail
+#print axioms CbsLean.OpenProb1MixedWords.hW_wordSets_eq_evalMixed
+#print axioms CbsLean.OpenProb1MixedWords.exists_word_of_nested_sets
+#print axioms CbsLean.OpenProb1MixedWords.mem_realizablePairs_iff_word
+#print axioms CbsLean.OpenProb1MixedWords.realizablePairs_flip
+#print axioms CbsLean.OpenProb1MixedWords.realizablePairs_eq_allLe
+#print axioms CbsLean.OpenProb1MixedWords.exists_validWord_realizing
+#print axioms CbsLean.OpenProb1MixedWords.F_nest_le_hW_le
+#print axioms CbsLean.OpenProb1MixedWords.F_nest_sub_le_hW_lt
+#print axioms CbsLean.OpenProb1MixedWords.F_mixed_le_eq_F_nest
+#print axioms CbsLean.OpenProb1MixedWords.F_mixed_lt_eq_F_nest_sub
+#print axioms CbsLean.OpenProb1MixedWords.delta_mixed_le_eq_delta_nest
+#print axioms CbsLean.OpenProb1MixedWords.delta_mixed_lt_eq_delta_nest
+#print axioms CbsLean.OpenProb1MixedWords.F_mixed_lt_drop_iff
+#print axioms CbsLean.OpenProb1MixedWords.generalD_hole_obstruction
+#print axioms CbsLean.OpenProb1MixedWords.generalD_boundary_hole_dip
+#print axioms CbsLean.OpenProb1MixedWords.generalD_twoParam_dip
 
 open Lean in
 #eval show Elab.Command.CommandElabM Unit from do

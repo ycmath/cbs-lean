@@ -1,24 +1,33 @@
 {
   "upload_type": "software",
-  "title": "ycmath/cbs-lean: v1.4.0 — Open Problem 1, sharp thresholds, band-max constants, and higher-D exactness",
+  "version": "v1.5.0",
+  "publication_date": "2026-12-16",
+  "title": "ycmath/cbs-lean: v1.5.0 — Exact slope/intercept structure theory and mixed-word equivalence",
   "creators": [
     {
       "name": "Yang, Won Chul",
       "orcid": "0009-0004-6447-2688"
     }
   ],
-  "description": "Lean 4 formalization for the coffee-bean (CBS) paper series. Release v1.4.0 extends v1.3.0 (commit ac84e5d) with five Open Problem 1 modules totaling 261 new public theorems (487 audited v1.3.0–v1.4.0 theorems total plus negModEquiv): Macaulay representation words, greedy suffix matching, E_3/E_4 band counts, and universal top-minus-two dip bounds (OpenProb1); exact-band semantic bridge, offset-recurrence equivalences, concrete E_5–E_25 band laws, exact n = D - 1 boundary jump, and slope laws s_{D+1} - s_D in {0, 1} and s_D = 12 on 19 <= D <= 35 (OpenProb1Bridge); asymptotic band bounds, Theorem A, and exact leading limits 1/32, 1/384, and 1/48 (OpenProb1Asymp); sharp exact cutoff n_0(D) and normalized uniqueness for all D >= 4 (OpenProb1Sharp); and the exact sharp band-maximal constant C_D = 1/((D-1)! (D-1)^{(D-1)/(D-2)}), D = 4 rational peak 32/1029 > 1/48, and all-D diagonal limit 1/(4^{D-1} (D-1)!) (OpenProb1BandConst). All 20 upstream v1.0–v1.3.0 CbsLean modules, scratch files, lean-toolchain, lake-manifest.json, and lakefile.toml (package version 0.1.0) are byte-identical to ac84e5d; formalization release is v1.4.0 (within CBS-7 bundle 1.0.0) under CC-BY-4.0 matching upstream ac84e5d. Pinned toolchain: Lean 4.28.0 with Mathlib v4.28.0; zero sorry; #print axioms and ENV_SCAN report only propext, Classical.choice, Quot.sound.",
+  "description": "Lean 4 formalization for the coffee-bean (CBS) paper series and companion software to CBS-8 (Slope Spectra, Higher-Dimensional Second-Order Excess, and Mixed-Word Laws for Nested Multichain Systems), extending CBS-7 (doi:10.5281/zenodo.25220714) and cbs-lean v1.4.0 (commit 510a70f, doi:10.5281/zenodo.25220112; concept doi:10.5281/zenodo.22070763). Release v1.5.0 (branch v1.5.0-slope-mixed, within CBS-8 bundle 1.0.0) adds two new Open Problem 1 extension modules totaling 104 new public theorems (591 audited v1.3.0-v1.5.0 public theorems total plus negModEquiv, 592 #print axioms checks): exact offset order invariance, binomial-moment calculus, queue-free alternating binomial recurrence, wrap-around and twin identities, shortlex slope bijection, closed-form low-valuation plateau lengths, and exact intercept formula and step law (OpenProb1SlopeTheory, 58 public theorems); and complete mixed-word equivalence via elementary transvection cut factorization, constructive word translations preserving all or tail coordinates, identical realizable pairs for fixed weak final relation, exact shift (x, y) -> (x, y - x) for strict final relation, identical minimal excess delta across all 2^D relation words, strict-end non-monotonicity characterization, and general-D simplex-hole obstruction, boundary-hole dip, and two-parameter dip laws (OpenProb1MixedWords, 46 public theorems). All 25 upstream v1.0-v1.4.0 CbsLean modules, scratch files, lean-toolchain, lake-manifest.json, lakefile.toml (package version 0.1.0), and .github workflows remain 100% byte-identical to 510a70f; licensed under CC-BY-4.0 matching upstream. Pinned toolchain: Lean 4.28.0 with Mathlib v4.28.0; zero sorry; zero warnings on the two new v1.5.0 modules; #print axioms and ENV_SCAN report only propext, Classical.choice, Quot.sound.",
   "license": "cc-by-4.0",
   "keywords": [
     "Lean 4",
     "formal verification",
     "Macaulay's theorem",
-    "Kruskal–Katona theorem",
+    "Kruskal-Katona theorem",
     "lecture hall polytopes",
+    "nested multichains",
     "coffee bean systems",
     "combinatorics"
   ],
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25220714",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
     {
       "identifier": "10.5281/zenodo.23373846",
       "relation": "isSupplementTo",
@@ -44,8 +53,14 @@
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25173822",
+      "identifier": "10.5281/zenodo.25220112",
       "relation": "isNewVersionOf",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25173822",
+      "relation": "references",
       "resource_type": "software",
       "scheme": "doi"
     },
@@ -56,7 +71,7 @@
       "scheme": "doi"
     },
     {
-      "identifier": "https://github.com/ycmath/cbs-lean/tree/v1.4.0-openprob1",
+      "identifier": "https://github.com/ycmath/cbs-lean/tree/v1.5.0-slope-mixed",
       "relation": "isIdenticalTo",
       "scheme": "url"
     }

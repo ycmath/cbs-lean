@@ -23,3 +23,5 @@ import CbsLean.OpenProb1Bridge
 import CbsLean.OpenProb1Asymp
 import CbsLean.OpenProb1Sharp
 import CbsLean.OpenProb1BandConst
+import CbsLean.OpenProb1SlopeTheory
+import CbsLean.OpenProb1MixedWords
